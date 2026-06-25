@@ -1,0 +1,30 @@
+.text-field{
+-fx-background-color: white;
+-fx-border-color: #CCCCCC;
+-fx-border-radius: 5;
+-fx-background-radius: 5;
+-fx-padding: 8;
+
+-fx-font-size: 14px;
+}
+.text-field:focused{
+-fx-border-color: #1976D2;
+-fx-border-width: 2;
+}
+.button{
+-fx-background-color: #1976D2;
+-fx-text-fill: white;
+-fx-font-weight: bold;
+-fx-background-radius: 5;
+-fx-cursor: hand;
+-fx-padding: 8 15;
+}
+.button:hover{
+-fx-background-color: #1565C0;
+}
+.button:pressed{
+-fx-background-color: #0D47A1;
+}
+.etiqueta{
+-fx-font-weight: bold;
+}
