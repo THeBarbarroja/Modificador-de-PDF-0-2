@@ -1,6 +1,6 @@
 package model;
 
-public class Certificado {
+public class CertificadoMinisteriales {
 	
 	private String serie;
 	private String numeroCertificado;
@@ -25,7 +25,7 @@ public class Certificado {
     private String fechaEgreso;
 
   
-    public Certificado() {
+    public CertificadoMinisteriales() {
     }
 
 

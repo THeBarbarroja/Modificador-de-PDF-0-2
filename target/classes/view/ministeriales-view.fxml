@@ -26,11 +26,12 @@
                             <TextField fx:id="txtAñoCertificado" promptText="Año Certificado"/>
                             <TextField fx:id="txtAnexo" promptText="Anexo"/>
                             <TextField fx:id="txtNumeroCentroFormacion" promptText="Numero de centro de formacion"/>
-                        </VBox>
-                    </content>
-                </ScrollPane>
-            </content>
-        </Tab>
+                            <Button text="Volver" onAction="#volver"/>
+                        	</VBox>
+                    		</content>
+                			</ScrollPane>
+            				</content>
+       						 </Tab>
 
         <Tab text="Datos Personales" closable="false">
             <content>
@@ -42,11 +43,11 @@
                             <TextField fx:id="txtDni" promptText="DNI"/>
                             <TextField fx:id="txtFechaNacimiento" promptText="Fecha de nacimiento"/>
                             <TextField fx:id="txtProvinciaNacimiento" promptText="Provincia de nacimiento"/>
-                        </VBox>
-                    </content>
-                </ScrollPane>
-            </content>
-        </Tab>
+                        	</VBox>
+                    		</content>
+                			</ScrollPane>
+            				</content>
+        					</Tab>
 
         <Tab text="Lugar y Fecha" closable="false">
             <content>
@@ -58,11 +59,11 @@
                             <TextField fx:id="txtDia" promptText="Día"/>
                             <TextField fx:id="txtMes" promptText="Mes"/>
                             <TextField fx:id="txtAño" promptText="Año"/>
-                        </VBox>
-                    </content>
-                </ScrollPane>
-            </content>
-        </Tab>
+                        	</VBox>
+                    		</content>
+               				</ScrollPane>
+            				</content>
+        					</Tab>
 
         <Tab text="Datos del Curso" closable="false">
             <content>
@@ -76,11 +77,11 @@
                             <TextField fx:id="txtFechaEgreso" promptText="Fecha egreso"/>
                             <Button text="Generar" onAction="#generarCertificado"/>
                             <Label fx:id="lblMensaje"/>
-                        </VBox>
-                    </content>
-                </ScrollPane>
-            </content>
-        </Tab>
+ </VBox>
+ </content>
+ </ScrollPane>
+ </content>
+ </Tab>
 
-    </tabs>
+ </tabs>
 </TabPane>

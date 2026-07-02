@@ -24,32 +24,43 @@ public class SeleccionController {
     @FXML
     private void continuar() throws IOException {
 
-        TipoCertificado tipo =
-                cmbTipo.getValue();
+        TipoCertificado tipo = cmbTipo.getValue();
 
         if (tipo == null) {
             return;
         }
 
-        FXMLLoader loader =
-                new FXMLLoader(
-                        getClass().getResource("/view/ministeriales-view.fxml"));
-        
-        Scene scene =
-                new Scene(loader.load());
-        
-        scene.getStylesheets().add(
-                getClass().getResource("/css/style.css").toExternalForm()
-        );
-        
-        MinisterialesController controller=
-        		loader.getController();
-        
-       controller.setTipoCertificado(tipo);
+        if (tipo == TipoCertificado.ACTUALIZACION) {
 
-        Stage stage =
-                (Stage) cmbTipo.getScene().getWindow();
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/view/actualizacion-view.fxml"));
 
-        stage.setScene(scene);
+            Scene scene = new Scene(loader.load());
+
+            scene.getStylesheets().add(
+                    getClass().getResource("/css/style.css").toExternalForm());
+
+            ActualizacionController controller = loader.getController();
+            controller.setTipoCertificado(tipo);
+
+            Stage stage = (Stage) cmbTipo.getScene().getWindow();
+            stage.setScene(scene);
+
+        } else {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/view/ministeriales-view.fxml"));
+
+            Scene scene = new Scene(loader.load());
+
+            scene.getStylesheets().add(
+                    getClass().getResource("/css/style.css").toExternalForm());
+
+            MinisterialesController controller = loader.getController();
+            controller.setTipoCertificado(tipo);
+
+            Stage stage = (Stage) cmbTipo.getScene().getWindow();
+            stage.setScene(scene);
+        }
     }
 }

@@ -1,9 +1,9 @@
 controller\MinisterialesController.class
 util\PdfWriterUtil.class
-model\Certificado.class
 service\MinisterialesService$1.class
 controller\SeleccionController.class
 model\TipoCertificado.class
 application\Main.class
 service\MinisterialesService.class
+service\ActualizacionService$1.class
 config\CoordenadasMinisteriales.class

@@ -1,8 +1,14 @@
 package service;
 
 import java.awt.Color;
+import java.awt.Desktop;
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
@@ -10,14 +16,15 @@ import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.PDPageContentStream.AppendMode;
 
 import config.CoordenadasMinisteriales;
-import model.Certificado;
+import model.CertificadoMinisteriales;
 import model.TipoCertificado;
 import util.PdfWriterUtil;
+
 
 public class MinisterialesService {
 
 	public void generar(
-            Certificado certificado,
+            CertificadoMinisteriales certificado,
             TipoCertificado tipo)
             throws IOException {
 
@@ -178,8 +185,6 @@ public class MinisterialesService {
 
         case ACTUALIZACION:
 
-            // Cuando releves las coordenadas
-            // del segundo certificado.
 
             break;
 		default:
@@ -188,8 +193,39 @@ public class MinisterialesService {
  
         content.close();
 
-        document.save("certificado_generado.pdf");
+     // Carpeta donde se guardarán los certificados
+        Path carpetaSalida = Paths.get(
+                System.getProperty("user.home"),
+                "CertificadosCFP"
+        );
+
+        // Si no existe, la crea
+        Files.createDirectories(carpetaSalida);
+
+        // Fecha y hora para evitar nombres repetidos
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss");
+
+        // Nombre del archivo
+        String nombreArchivo =
+                "Certificado_" +
+                certificado.getDni()
+                           .replace(" ", "_") +
+                "_" +
+                LocalDateTime.now().format(formatter) +
+                ".pdf";
+
+        // Ruta completa
+        Path archivoSalida =
+                carpetaSalida.resolve(nombreArchivo);
+
+        // Guardar PDF
+        document.save(archivoSalida.toString());
 
         document.close();
+
+        // Abrir la carpeta automáticamente
+        Desktop.getDesktop().open(carpetaSalida.toFile());
+        
     }
 }

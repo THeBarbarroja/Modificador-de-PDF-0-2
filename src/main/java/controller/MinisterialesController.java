@@ -1,10 +1,15 @@
 package controller;
 
 
+import java.io.IOException;
+
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import model.Certificado;
+import javafx.stage.Stage;
+import model.CertificadoMinisteriales;
 import model.TipoCertificado;
 import service.MinisterialesService;
 
@@ -52,10 +57,8 @@ public class MinisterialesController {
     @FXML
     private TextField txtFechaEgreso;
     @FXML
-    private Label lblArchivo;
-
-    @FXML
     private Label lblMensaje;
+    
 
     private MinisterialesService pdfService =
             new MinisterialesService();
@@ -75,8 +78,8 @@ public class MinisterialesController {
 
         try {
 
-            Certificado c =
-                    new Certificado();
+        	CertificadoMinisteriales c =
+                    new CertificadoMinisteriales();
 
             c.setSerie(
             		txtSerie.getText());
@@ -141,5 +144,16 @@ public class MinisterialesController {
             lblMensaje.setText(
                     e.getMessage());
         }
+    }
+    @FXML
+    private void volver() throws IOException {
+        Scene scene = new Scene(
+            FXMLLoader.load(
+                getClass().getResource("/view/seleccion-view.fxml")));
+        scene.getStylesheets().add(
+                getClass().getResource("/css/style.css").toExternalForm()
+        );
+        Stage stage = (Stage) txtSerie.getScene().getWindow();
+        stage.setScene(scene);
     }
 }

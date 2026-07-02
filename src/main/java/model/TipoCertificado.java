@@ -2,7 +2,7 @@ package model;
 
 public enum TipoCertificado {
 
-	ACTUALIZACION(""),
+	ACTUALIZACION("actualizacion.pdf"),
     CAPACITACION_LABORAL(""),
     TRAYECTORIA_FORMATIVA(""),
     MINISTERIALES("Ministeriales.pdf");

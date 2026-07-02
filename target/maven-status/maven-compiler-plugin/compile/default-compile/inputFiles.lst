@@ -1,8 +1,12 @@
 C:\Users\matia\OneDrive\Escritorio\trabajos progamacion\Modificador_de_PDF_FINAL\src\main\java\application\Main.java
+C:\Users\matia\OneDrive\Escritorio\trabajos progamacion\Modificador_de_PDF_FINAL\src\main\java\config\CoordenadasActualizacion.java
 C:\Users\matia\OneDrive\Escritorio\trabajos progamacion\Modificador_de_PDF_FINAL\src\main\java\config\CoordenadasMinisteriales.java
+C:\Users\matia\OneDrive\Escritorio\trabajos progamacion\Modificador_de_PDF_FINAL\src\main\java\controller\ActualizacionController.java
 C:\Users\matia\OneDrive\Escritorio\trabajos progamacion\Modificador_de_PDF_FINAL\src\main\java\controller\MinisterialesController.java
 C:\Users\matia\OneDrive\Escritorio\trabajos progamacion\Modificador_de_PDF_FINAL\src\main\java\controller\SeleccionController.java
-C:\Users\matia\OneDrive\Escritorio\trabajos progamacion\Modificador_de_PDF_FINAL\src\main\java\model\Certificado.java
+C:\Users\matia\OneDrive\Escritorio\trabajos progamacion\Modificador_de_PDF_FINAL\src\main\java\model\CertificadoActualizacion.java
+C:\Users\matia\OneDrive\Escritorio\trabajos progamacion\Modificador_de_PDF_FINAL\src\main\java\model\CertificadoMinisteriales.java
 C:\Users\matia\OneDrive\Escritorio\trabajos progamacion\Modificador_de_PDF_FINAL\src\main\java\model\TipoCertificado.java
+C:\Users\matia\OneDrive\Escritorio\trabajos progamacion\Modificador_de_PDF_FINAL\src\main\java\service\ActualizacionService.java
 C:\Users\matia\OneDrive\Escritorio\trabajos progamacion\Modificador_de_PDF_FINAL\src\main\java\service\MinisterialesService.java
 C:\Users\matia\OneDrive\Escritorio\trabajos progamacion\Modificador_de_PDF_FINAL\src\main\java\util\PdfWriterUtil.java
