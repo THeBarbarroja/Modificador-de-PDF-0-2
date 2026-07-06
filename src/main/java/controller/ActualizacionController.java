@@ -1,6 +1,6 @@
 package controller;
-
-import java.io.IOException;
+import java.io.File;
+import java.util.List;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -8,65 +8,72 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import model.CertificadoActualizacion;
 import model.TipoCertificado;
-import service.ActualizacionService;
+import service.PdfService;
+import service.ExcelService; 
 
-public class ActualizacionController  {
-	@FXML
-    private TextField txtSerie;
-	
-	@FXML
-    private TextField txtIdentificador_1;
-	
-	@FXML
-    private TextField txtIdentificador_2;
-	
-	@FXML
-    private TextField txtIdentificador_3;
-	
-	@FXML
-    private TextField txtCfp_numero;
-	
-	@FXML
-    private TextField txtNombre;
+public class ActualizacionController {
+
 
     @FXML
     private TextField txtDni;
     
     @FXML
-    private TextField txtProvincia;
+    private TextField txtCodigodecertificado;
     
     @FXML
-    private TextField txtFecha_nacimiento;
+    private TextField  txtFechadecertificado;
 
     @FXML
-    private TextField txtCurso;
-    
-    @FXML
-    private TextField txtArea;
+    private TextField txtProvincia;
     
     @FXML
     private TextField txtAnexo;
 
     @FXML
-    private TextField txtDuracion_hs;
+    private TextField txtCurso;
+
+    @FXML
+    private TextField txtInstitucion;
     
     @FXML
-    private TextField txtFecha_egreso;
+    private TextField txtAlosdias;
     
     @FXML
-    private TextField txtLocalidad;
+    private TextField txtSerie;
     
     @FXML
-    private TextField txtDia_emision;
+    private TextField txtNumero;
     
     @FXML
-    private TextField txtMes_emision;
+    private TextField txtCfp;
     
     @FXML
-    private TextField txtAnio_emision;
+    private TextField txtNombre;
+    
+    @FXML
+    private TextField txtDia;
+    
+    @FXML
+    private TextField txtPerfeccionamiento;
+    
+    @FXML
+    private TextField txtEgreso;
+    
+    @FXML
+    private TextField txtCiudad;
+    
+    @FXML
+    private TextField txtDiasDelMes;
+    
+    @FXML
+    private TextField txtDuracion;
+    
+    @FXML
+    private TextField txtAnio;
 
     @FXML
     private Label lblArchivo;
@@ -77,6 +84,10 @@ public class ActualizacionController  {
     @FXML
     private Label lblTipo;
 
+
+    private PdfService PdfService =new PdfService();
+    private ExcelService excelService =new ExcelService();
+    
     private TipoCertificado tipo;
 
     public void setTipoCertificado(
@@ -85,7 +96,7 @@ public class ActualizacionController  {
         this.tipo = tipo;
 
         lblTipo.setText(
-        		"Certificado: " + tipo.name());
+                "Certificado: " + tipo.name());
     }
 
     @FXML
@@ -95,76 +106,115 @@ public class ActualizacionController  {
 
         	CertificadoActualizacion c =
                     new CertificadoActualizacion();
-            
-            c.setSerie(
-                    txtSerie.getText());
-            
-            c.setIdentificador_1(
-                    txtIdentificador_1.getText());
-            
-            c.setIdentificador_2(
-                    txtIdentificador_2.getText());
-            
-            c.setIdentificador_3(
-                    txtIdentificador_3.getText());
-            
-            c.setCfp_numero(
-                    txtCfp_numero.getText());
-            
-            c.setNombre(
-                    txtNombre.getText());
 
             c.setDni(
                     txtDni.getText());
 
             c.setProvincia(
                     txtProvincia.getText());
-            
-            c.setFecha_nacimiento(
-                    txtFecha_nacimiento.getText());
 
-            c.setCurso(
-                    txtCurso.getText());
+            c.setCodigodecertificado(
+                    txtCodigodecertificado.getText());
+
+            c.setInstitucion(
+                    txtInstitucion.getText());
             
-            c.setArea(
-                    txtArea.getText());
+            c.setSerie(
+                    txtSerie.getText());
             
             c.setAnexo(
                     txtAnexo.getText());
+            
+            c.setNumero(
+                    txtNumero.getText());
+            
+            c.setCfp(
+                    txtCfp.getText());
+            
+            c.setNombre(
+                    txtNombre.getText());
+            
+            
+            c.setAlosdias(
+                    txtAlosdias.getText());
+            
+            c.setDia(
+                    txtDia.getText());
+            
+            c.setPerfeccionamiento(
+                    txtPerfeccionamiento.getText());
+            
+            c.setDuracion(
+                    txtDuracion.getText());
+            
+            c.setEgreso(
+                    txtEgreso.getText());
+            
+            c.setCiudad(
+                    txtCiudad.getText());
+            
+            c.setFechadecertificado(
+                    txtFechadecertificado.getText());
+            
+            c.setDiasDelMes(
+                    txtDiasDelMes.getText());
+            
+            c.setAnio(
+                    txtAnio.getText());
 
-            c.setDuracion_hs(
-                    txtDuracion_hs.getText());
-            
-            c.setFecha_egreso(
-                    txtFecha_egreso.getText());
-            
-            c.setLocalidad(
-                    txtLocalidad.getText());
-            
-            c.setDia_emision(
-                    txtDia_emision.getText());
-            
-            c.setMes_emision(
-                    txtMes_emision.getText());
-            
-            c.setAnio_emision(
-                    txtAnio_emision.getText());
-            
-            ActualizacionService service =
-                    new ActualizacionService();
-
-            service.generar(c,tipo);
+            PdfService.generar(c, null,null,null, tipo);
 
             lblMensaje.setText(
                     "PDF generado");
-
+            
         } catch (Exception e) {
 
             lblMensaje.setText(
                     e.getMessage());
+    }   
+    }  
+    @FXML
+    private void importarDesdeExcel() {
+
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Seleccionar archivo Excel");
+
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Excel Files", "*.xlsx", "*.xls")
+        );
+
+        File archivo = fileChooser.showOpenDialog(null);
+
+        if (archivo == null) {
+            lblMensaje.setText("No se seleccionó archivo.");
+            return;
+        }
+
+        try {
+
+            List<CertificadoActualizacion> lista =
+                    excelService.leerActualizacion(archivo);
+
+            if (lista.isEmpty()) {
+                lblMensaje.setText("El Excel no tiene filas para procesar.");
+                return;
+            }
+
+            int cantidad = 0;
+            for (CertificadoActualizacion c : lista) {
+                PdfService.generar(c, null, null, null, tipo);
+                cantidad++;
+            }
+
+            PdfService.abrirCarpetaDeSalida();
+
+            lblMensaje.setText(cantidad + " certificado(s) generados desde Excel.");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            lblMensaje.setText("Error al procesar el Excel: " + e.getMessage());
         }
     }
-    
     @FXML
     private void volverAlMenu() throws Exception {
         FXMLLoader loader = new FXMLLoader(

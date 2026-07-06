@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<TabPane xmlns="http://javafx.com/javafx"
+         xmlns:fx="http://javafx.com/fxml"
+         fx:controller="controller.CapacitacionController"
+         tabClosingPolicy="UNAVAILABLE">
+    <tabs>
+
+        <Tab text="Identificación" closable="false">
+            <content>
+                <ScrollPane fitToWidth="true">
+                    <content>
+                        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 15;">
+                            <Label text="Identificación" styleClass="etiqueta"/>
+                            <Label fx:id="lblTipo" styleClass="etiqueta"/>
+                            
+                            <TextField fx:id="txtSerie" promptText="N° de Serie"/>
+                            <TextField fx:id="txtIdentificador_1" promptText="Identificador 1°"/>
+                            <TextField fx:id="txtIdentificador_2" promptText="Identificador 2°"/>
+                            <TextField fx:id="txtIdentificador_3" promptText="Identificador 3°"/>
+                            <TextField fx:id="txtCfp_numero" promptText="CFP N°"/>
+                            <Button text="Importar desde Excel" onAction="#importarDesdeExcel"/>
+                            <Button text="Volver" onAction="#volverAlMenu"/>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </content>
+        </Tab>
+
+        <Tab text="Datos personales" closable="false">
+            <content>
+                <ScrollPane fitToWidth="true">
+                    <content>
+                        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 15;">
+                            <Label text="Información del Alumno" styleClass="etiqueta"/>
+                            
+                            <TextField fx:id="txtNombre" promptText="Nombre completo"/>
+                            <TextField fx:id="txtDni" promptText="DNI"/>
+                            <TextField fx:id="txtProvincia" promptText="Provincia"/>
+                            <TextField fx:id="txtFecha_nacimiento" promptText="Fecha de nacimiento"/>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </content>
+        </Tab>
+
+        <Tab text="Datos de emisión" closable="false">
+            <content>
+                <ScrollPane fitToWidth="true">
+                    <content>
+                        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 15;">
+                            <Label text="Datos de Emisión" styleClass="etiqueta"/>
+                            
+                            <TextField fx:id="txtCurso" promptText="Curso"/>
+                            <TextField fx:id="txtArea" promptText="Área"/>
+                            <TextField fx:id="txtAnexo" promptText="Anexo"/>
+                            <TextField fx:id="txtDuracion_hs" promptText="Horas de duración"/>
+                            <TextField fx:id="txtFecha_egreso" promptText="Fecha de egreso"/>
+                            
+                            <TextField fx:id="txtLocalidad" promptText="Localidad"/>
+                            <TextField fx:id="txtDia_emision" promptText="Día"/>
+                            <TextField fx:id="txtMes_emision" promptText="Mes"/>
+                            <TextField fx:id="txtAnio_emision" promptText="Año"/>
+                            
+                            <Button text="Generar Certificado" onAction="#generarCertificado"/>
+                            <Label fx:id="lblMensaje"/>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </content>
+        </Tab>
+
+    </tabs>
+</TabPane>

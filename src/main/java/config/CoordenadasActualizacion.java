@@ -1,59 +1,60 @@
 package config;
 
 public class CoordenadasActualizacion {
-	public static final float SERIE_X = 215;
-    public static final float SERIE_Y = 522;
 	
-	public static final float IDENTIFICADOR_1_X = 685;
-    public static final float IDENTIFICADOR_1_Y = 515;
-    
-    public static final float IDENTIFICADOR_2_X = 725;
-    public static final float IDENTIFICADOR_2_Y = 515;
-    
-    public static final float IDENTIFICADOR_3_X = 765;
-    public static final float IDENTIFICADOR_3_Y = 515;
-    
-    public static final float CFP_NUMERO_X = 560;
-    public static final float CFP_NUMERO_Y = 405;
-	
-	public static final float NOMBRE_X = 270;
-    public static final float NOMBRE_Y = 346;
+		public static final float DNI_X = 150;
+	    public static final float DNI_Y = 320;
+	    
+	    public static final float anexo_X = 740;
+	    public static final float anexo_Y = 265;
 
-    public static final float DNI_X = 150;
-    public static final float DNI_Y = 319;
+	    public static final float PROVINCIA_X = 389;
+	    public static final float PROVINCIA_Y = 320;
 
-    public static final float PROVINCIA_X = 405;
-    public static final float PROVINCIA_Y = 320;
-    
-    public static final float FECHA_NACIMIENTO_X = 565;
-    public static final float FECHA_NACIMIENTO_Y = 320;
+	    public static final float fechadecertificado_X = 770;
+	    public static final float fechadecertificado_Y = 517;
 
-    public static final float CURSO_X = 290;
-    public static final float CURSO_Y = 291;
-
-    public static final float AREA_X = 200;
-    public static final float AREA_Y = 265;
-    
-    public static final float ANEXO_X = 657;
-    public static final float ANEXO_Y = 266;
-    
-    public static final float DURACION_HS_X = 200;
-    public static final float DURACION_HS_Y = 238;
-    
-    public static final float FECHA_EGRESO_X = 420;
-    public static final float FECHA_EGRESO_Y = 238;
-    
-    public static final float LOCALIDAD_X = 190;
-    public static final float LOCALIDAD_Y = 182;
-    
-    public static final float DIA_EMISION_X = 321;
-    public static final float DIA_EMISION_Y = 182;
-    
-    public static final float MES_EMISION_X = 442;
-    public static final float MES_EMISION_Y = 182;
-    
-    public static final float ANIO_EMISION_X = 534;
-    public static final float ANIO_EMISION_Y = 182;
+	    public static final float INSTITUCION_X = 180;
+	    public static final float INSTITUCION_Y = 265;
+	    
+	    public static final float serie_X = 230;
+	    public static final float serie_Y = 523;
+	    
+	    public static final float numero_X = 690;
+	    public static final float numero_Y = 517;
+	    
+	    public static final float codigodecertificado_X = 730;
+	    public static final float codigodecertificado_Y = 517;
+	    
+	    public static final float cfp_X = 575;
+	    public static final float cfp_Y = 406;
+	    
+	    public static final float nombre_X = 200;
+	    public static final float nombre_Y = 347;
+	    
+	    public static final float dia_X = 600;
+	    public static final float dia_Y = 320;
+	    
+	    public static final float perfeccionamiento_X = 400;
+	    public static final float perfeccionamiento_Y = 292;
+	    
+	    public static final float duracion_X = 210;
+	    public static final float duracion_Y = 238;
+	    
+	    public static final float egreso_X = 432;
+	    public static final float egreso_Y = 238;
+	    
+	    public static final float ciudad_X = 189;
+	    public static final float ciudad_Y = 183;
+	    
+	    public static final float diasDelMes_X = 454;
+	    public static final float diasDelMes_Y = 183;
+	    
+	    public static final float anio_X = 530;
+	    public static final float anio_Y = 183;
+	    
+	    public static final float alosdias_X = 326;
+	    public static final float alosdias_Y = 183;
     
 }
 

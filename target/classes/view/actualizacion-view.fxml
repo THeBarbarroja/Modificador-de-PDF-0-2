@@ -6,7 +6,6 @@
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.VBox?>
 
 <TabPane xmlns="http://javafx.com/javafx"
@@ -15,89 +14,77 @@
          tabClosingPolicy="UNAVAILABLE">
     <tabs>
 
-        <Tab text="Identificación">
+        <Tab text="Datos Generales" closable="false">
             <content>
                 <ScrollPane fitToWidth="true">
                     <content>
-                        <VBox spacing="15" alignment="CENTER" style="-fx-padding: 20;">
-                            
+                        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 15;">
+                            <Label text="Datos del Certificado" styleClass="etiqueta"/>
                             <Label fx:id="lblTipo" styleClass="etiqueta"/>
-
-                            <VBox styleClass="card" spacing="12" maxWidth="560">
-                                <Label text="N° de Serie" style="-fx-font-weight: bold; -fx-text-fill: #374151;"/>
-                                <TextField fx:id="txtSerie" promptText="N° de Serie"/>
-
-                                <Label text="Identificadores" style="-fx-font-weight: bold; -fx-text-fill: #374151;"/>
-                                <FlowPane hgap="10" vgap="10">
-                                    <TextField fx:id="txtIdentificador_1" promptText="Identificador 1°" prefWidth="170"/>
-                                    <TextField fx:id="txtIdentificador_2" promptText="Identificador 2°" prefWidth="170"/>
-                                    <TextField fx:id="txtIdentificador_3" promptText="Identificador 3°" prefWidth="170"/>
-                                </FlowPane>
-
-                                <Label text="CFP" style="-fx-font-weight: bold; -fx-text-fill: #374151;"/>
-                                <TextField fx:id="txtCfp_numero" promptText="CFP N°"/>
-                            </VBox>
+                            <Label fx:id="lblArchivo" text="Sin archivo"/>
                             
+                            <TextField fx:id="txtSerie" promptText="Serie"/>
+                            <TextField fx:id="txtNumero" promptText="Número"/>
+                            <TextField fx:id="txtCfp" promptText="CFP"/>
+                            <TextField fx:id="txtAnexo" promptText="Anexo"/>
+                            <TextField fx:id="txtFechadecertificado" promptText="Fecha del certificado"/>
+                            <TextField fx:id="txtCodigodecertificado" promptText="Código del certificado"/>
+
+                            <Button text="Importar desde Excel" onAction="#importarDesdeExcel"/>
+
                             <Button text="Volver" onAction="#volverAlMenu"/>
-                            
                         </VBox>
                     </content>
                 </ScrollPane>
             </content>
         </Tab>
 
-        <Tab text="Datos personales">
+        <Tab text="Datos Personales" closable="false">
             <content>
                 <ScrollPane fitToWidth="true">
                     <content>
-                        <VBox spacing="15" alignment="CENTER" style="-fx-padding: 20;">
-                            
-                            <VBox styleClass="card" spacing="12" maxWidth="560">
-                                <Label text="Información del alumno" style="-fx-font-weight: bold; -fx-text-fill: #374151;"/>
-                                <FlowPane hgap="10" vgap="10">
-                                    <TextField fx:id="txtNombre"           promptText="Nombre completo"    prefWidth="260"/>
-                                    <TextField fx:id="txtDni"              promptText="DNI"                prefWidth="170"/>
-                                    <TextField fx:id="txtProvincia"        promptText="Provincia"          prefWidth="200"/>
-                                    <TextField fx:id="txtFecha_nacimiento" promptText="Fecha de nacimiento" prefWidth="200"/>
-                                </FlowPane>
-                            </VBox>
-                            
+                        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 15;">
+                            <Label text="Datos Personales" styleClass="etiqueta"/>
+                            <TextField fx:id="txtNombre" promptText="Nombre"/>
+                            <TextField fx:id="txtDni" promptText="DNI"/>
+                            <TextField fx:id="txtProvincia" promptText="Provincia"/>
                         </VBox>
                     </content>
                 </ScrollPane>
             </content>
         </Tab>
 
-        <Tab text="Datos de emisión">
+        <Tab text="Detalles del Curso" closable="false">
             <content>
                 <ScrollPane fitToWidth="true">
                     <content>
-                        <VBox spacing="15" alignment="CENTER" style="-fx-padding: 20;">
-                            
-                            <VBox styleClass="card" spacing="12" maxWidth="560">
-                                <Label text="Curso" style="-fx-font-weight: bold; -fx-text-fill: #374151;"/>
-                                <FlowPane hgap="10" vgap="10">
-                                    <TextField fx:id="txtCurso"        promptText="Curso"            prefWidth="260"/>
-                                    <TextField fx:id="txtArea"         promptText="Área"             prefWidth="200"/>
-                                    <TextField fx:id="txtAnexo"        promptText="Anexo"            prefWidth="170"/>
-                                    <TextField fx:id="txtDuracion_hs"  promptText="Horas de duración" prefWidth="170"/>
-                                    <TextField fx:id="txtFecha_egreso" promptText="Fecha de egreso"  prefWidth="170"/>
-                                </FlowPane>
+                        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 15;">
+                            <Label text="Detalles del Curso" styleClass="etiqueta"/>
+                            <TextField fx:id="txtCurso" promptText="Curso"/>
+                            <TextField fx:id="txtInstitucion" promptText="Institución"/>
+                            <TextField fx:id="txtPerfeccionamiento" promptText="Perfeccionamiento"/>
+                            <TextField fx:id="txtDuracion" promptText="Duración"/>
+                            <TextField fx:id="txtEgreso" promptText="XX/XX/XXXX"/>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </content>
+        </Tab>
 
-                                <Label text="Emisión" style="-fx-font-weight: bold; -fx-text-fill: #374151;"/>
-                                <FlowPane hgap="10" vgap="10">
-                                    <TextField fx:id="txtLocalidad"   promptText="Localidad" prefWidth="200"/>
-                                    <TextField fx:id="txtDia_emision" promptText="Día"       prefWidth="80"/>
-                                    <TextField fx:id="txtMes_emision" promptText="Mes"       prefWidth="120"/>
-                                    <TextField fx:id="txtAnio_emision" promptText="Año"      prefWidth="100"/>
-                                </FlowPane>
-                            </VBox>
-
-                            <VBox alignment="CENTER" spacing="10" maxWidth="560">
-                                <Button text="Generar" onAction="#generarCertificado" prefWidth="200"/>
-                                <Label fx:id="lblMensaje" styleClass="label-mensaje"/>
-                            </VBox>
+        <Tab text="Lugar y Fecha" closable="false">
+            <content>
+                <ScrollPane fitToWidth="true">
+                    <content>
+                        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 15;">
+                            <Label text="Lugar y Fecha" styleClass="etiqueta"/>
+                            <TextField fx:id="txtCiudad" promptText="Ciudad"/>
+                            <TextField fx:id="txtAlosdias" promptText="A los días"/>
+                            <TextField fx:id="txtDia" promptText="Día"/>
+                            <TextField fx:id="txtDiasDelMes" promptText="Día del mes"/>
+                            <TextField fx:id="txtAnio" promptText="Año"/>
                             
+                            <Button text="Generar Certificado" onAction="#generarCertificado"/>
+                            <Label fx:id="lblMensaje"/>
                         </VBox>
                     </content>
                 </ScrollPane>

@@ -3,8 +3,8 @@ package model;
 public enum TipoCertificado {
 
 	ACTUALIZACION("actualizacion.pdf"),
-    CAPACITACION_LABORAL(""),
-    TRAYECTORIA_FORMATIVA(""),
+    CAPACITACION_LABORAL("capacitacion.pdf"),
+    TRAYECTORIA_FORMATIVA("trayectoria.pdf"),
     MINISTERIALES("Ministeriales.pdf");
 	private String archivoPdf;
 

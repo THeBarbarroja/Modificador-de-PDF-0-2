@@ -26,6 +26,7 @@
                             <TextField fx:id="txtAñoCertificado" promptText="Año Certificado"/>
                             <TextField fx:id="txtAnexo" promptText="Anexo"/>
                             <TextField fx:id="txtNumeroCentroFormacion" promptText="Numero de centro de formacion"/>
+                            <Button text="Importar desde Excel" onAction="#importarDesdeExcel"/>
                             <Button text="Volver" onAction="#volver"/>
                         	</VBox>
                     		</content>
